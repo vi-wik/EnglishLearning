@@ -68,7 +68,7 @@ public partial class FavoriteCategorySetting : ContentPage
                     }
                     else
                     {
-                        await DisplayAlert("提示", "添加失败！", "确定");                        
+                        await DisplayAlertAsync("提示", "添加失败！", "确定");                        
                     }
 
                     return success;
@@ -88,7 +88,7 @@ public partial class FavoriteCategorySetting : ContentPage
                     }
                     else
                     {
-                        await DisplayAlert("提示", "修改失败！", "确定");                       
+                        await DisplayAlertAsync("提示", "修改失败！", "确定");                       
                     }
 
                     return success;
@@ -109,7 +109,7 @@ public partial class FavoriteCategorySetting : ContentPage
 
             if (isNameExisting)
             {
-                await DisplayAlert("提示", "该名称已存在！", "确定");
+                await DisplayAlertAsync("提示", "该名称已存在！", "确定");
                 return false;
             }
 
@@ -133,7 +133,7 @@ public partial class FavoriteCategorySetting : ContentPage
 
         if (ids.Count == 0)
         {
-            await DisplayAlert("提示", "请选择要删除的记录！", "确定");
+            await DisplayAlertAsync("提示", "请选择要删除的记录！", "确定");
             return;
         }
         else
@@ -142,11 +142,11 @@ public partial class FavoriteCategorySetting : ContentPage
 
             if (isByRefering)
             {
-                await DisplayAlert("提示", "你选中的记录中有的正在被引用，不能删除！", "确定");
+                await DisplayAlertAsync("提示", "你选中的记录中有的正在被引用，不能删除！", "确定");
                 return;
             }
 
-            bool confirmed = await DisplayAlert("询问?", "确定要删除选择的记录吗？", "是", "否");
+            bool confirmed = await DisplayAlertAsync("询问?", "确定要删除选择的记录吗？", "是", "否");
 
             if (confirmed)
             {
@@ -156,7 +156,7 @@ public partial class FavoriteCategorySetting : ContentPage
 
                 this.LoadData();
 
-                await DisplayAlert("信息", $"已删除{affectedRows}条记录。", "确定");
+                await DisplayAlertAsync("信息", $"已删除{affectedRows}条记录。", "确定");
             }
         }
     }

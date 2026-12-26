@@ -52,7 +52,25 @@ public partial class CommonSetting : ContentPage
                 this.pickerWordPronunciationBracketMode.SelectedItem = kp.Value;
                 break;
             }
-        }       
+        }
+
+        var speechSpeedModeNames = ControlDisplay.SpeechSpeedModeNames.Values;
+
+        this.pickerWordSpeechSpeed.Items.AddRange(speechSpeedModeNames);
+        this.pickerSentenceSpeechSpeed.Items.AddRange(speechSpeedModeNames);
+
+        foreach (var kp in ControlDisplay.SpeechSpeedModeNames)
+        {
+            if (kp.Key == setting.SentenceSpeechSpeedMode)
+            {
+                this.pickerSentenceSpeechSpeed.SelectedItem = kp.Value;                
+            }
+            
+            if(kp.Key == setting.WordSpeechSpeedMode)
+            {
+                this.pickerWordSpeechSpeed.SelectedItem = kp.Value;
+            }
+        }
     }
 
     private void SetPickerSelectedItem(Picker picker, ExpanderDisplayMode mode)
@@ -123,7 +141,7 @@ public partial class CommonSetting : ContentPage
         SettingManager.SaveSetting(this.setting);
     }   
 
-    private async void btnChoosePronunciationFileRootFoldern_Clicked(object sender, EventArgs e)
+    private async void btnChoosePronunciationFileRootFolder_Clicked(object sender, EventArgs e)
     {
         var result = await FolderPicker.Default.PickAsync();
 
@@ -220,5 +238,39 @@ public partial class CommonSetting : ContentPage
                 break;
             }
         }       
-    }   
+    }
+
+    private void pickerWordSpeechSpeed_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        this.SetSpeechSpeedMode(false);
+    }
+
+    private void pickerSentenceSpeechSpeed_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        this.SetSpeechSpeedMode(true);
+    }
+
+    private void SetSpeechSpeedMode(bool isSentence=true)
+    {
+        Picker picker = isSentence ? this.pickerSentenceSpeechSpeed : this.pickerWordSpeechSpeed;
+
+        foreach (var kp in ControlDisplay.SpeechSpeedModeNames)
+        {
+            if (kp.Value == picker.SelectedItem?.ToString())
+            {
+                if(isSentence)
+                {
+                    this.setting.SentenceSpeechSpeedMode = kp.Key;
+                }
+                else
+                {
+                    this.setting.WordSpeechSpeedMode = kp.Key;
+                }
+
+                this.Save();
+
+                break;
+            }
+        }
+    }
 }

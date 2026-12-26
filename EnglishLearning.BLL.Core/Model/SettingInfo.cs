@@ -16,6 +16,8 @@ namespace EnglishLearning.BLL.Core.Model
         public ExpanderDisplayMode WordStructureDisplayMode { get; set; } = ExpanderDisplayMode.Expanded;
         public ExpanderDisplayMode WordVariantDisplayMode { get; set; } = ExpanderDisplayMode.Expanded;
         public WordPronunciationBracketDisplayMode WordPronunciationBracketMode { get; set; } = WordPronunciationBracketDisplayMode.Square;
+        public SpeechSpeedMode WordSpeechSpeedMode { get; set; } = SpeechSpeedMode.Normal;
+        public SpeechSpeedMode SentenceSpeechSpeedMode { get; set; } = SpeechSpeedMode.Normal;
         public bool ShowWordSyllable { get; set; } = true;
         public bool AutoPlayAudioWhenLearnWord { get; set; }
         public string PronunciationFileRootFolder { get; set; }

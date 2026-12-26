@@ -50,11 +50,11 @@ public partial class WordLearn : ContentPage
 
             if (count == 0)
             {
-                await DisplayAlert("提示", "没有相关记录。", "确定");
+                await DisplayAlertAsync("提示", "没有相关记录。", "确定");
             }
             else
             {
-                await DisplayAlert("提示", "已学完所有短语。", "确定");
+                await DisplayAlertAsync("提示", "已学完所有短语。", "确定");
             }
         }
     }

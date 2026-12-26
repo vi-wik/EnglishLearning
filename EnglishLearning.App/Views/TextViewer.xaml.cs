@@ -81,7 +81,7 @@ public partial class TextViewer : ContentPage
 
                 if (res.IsSuccessful)
                 {
-                    await DisplayAlert("信息", "保存成功", "确定");
+                    await DisplayAlertAsync("信息", "保存成功", "确定");
                 }
             }
         }

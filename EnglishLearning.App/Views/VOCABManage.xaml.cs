@@ -63,7 +63,7 @@ public partial class VOCABManage : ContentPage
 
                 if (res.IsSuccessful)
                 {
-                    await DisplayAlert("提示", "导出成功", "确定");
+                    await DisplayAlertAsync("提示", "导出成功", "确定");
                 }
             }
         }
@@ -71,7 +71,7 @@ public partial class VOCABManage : ContentPage
         {
             LogManager.LogException(ex);
 
-            await DisplayAlert("错误", $"导出失败：{ex.Message}", "确定");
+            await DisplayAlertAsync("错误", $"导出失败：{ex.Message}", "确定");
         }
     }
 
@@ -89,7 +89,7 @@ public partial class VOCABManage : ContentPage
 
                 if (items.Count() == 0)
                 {
-                    await DisplayAlert("提示", "未找到任何记录！", "确定");
+                    await DisplayAlertAsync("提示", "未找到任何记录！", "确定");
                     return;
                 }
 
@@ -114,20 +114,20 @@ public partial class VOCABManage : ContentPage
 
                 if (idsNotInVOCAB.Count() == 0)
                 {
-                    await DisplayAlert("提示", "未匹配到任何记录！", "确定");
+                    await DisplayAlertAsync("提示", "未匹配到任何记录！", "确定");
                     return;
                 }
 
                 int affectedRows =this.IsWordVOCAB()?  await DataProcessor.BatchInsertEnglishWordVOCAB(idsNotInVOCAB):
                     await DataProcessor.BatchInsertEnglishPhraseVOCAB(idsNotInVOCAB);
 
-                await DisplayAlert("消息", $"导入了{affectedRows}条记录。", "确定");
+                await DisplayAlertAsync("消息", $"导入了{affectedRows}条记录。", "确定");
             }
             catch (Exception ex)
             {
                 LogManager.LogException(ex);
 
-                await DisplayAlert("错误", ex.Message, "确定");
+                await DisplayAlertAsync("错误", ex.Message, "确定");
             }
         }
     }
@@ -140,13 +140,13 @@ public partial class VOCABManage : ContentPage
             return;
         }
 
-        bool confirmed = await DisplayAlert("询问?", "确定要清空生词本吗？", "是", "否");
+        bool confirmed = await DisplayAlertAsync("询问?", "确定要清空生词本吗？", "是", "否");
 
         if (confirmed)
         {
             int affectedRows = this.IsWordVOCAB()? await DataProcessor.ClearEnglishWordVOCABs(): await DataProcessor.ClearEnglishPhraseVOCABs();
 
-            await DisplayAlert("信息", $"已删除{affectedRows}条记录。", "确定");
+            await DisplayAlertAsync("信息", $"已删除{affectedRows}条记录。", "确定");
         }
     }
 }

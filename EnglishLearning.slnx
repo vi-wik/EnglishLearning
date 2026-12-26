@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="ARM64" />
+  </Configurations>
+  <Project Path="EnglishLearning.App/EnglishLearning.App.csproj" Id="9357df3a-b7f7-4e84-8215-9b983ea84580">
+    <Platform Solution="Release|ARM64" Project="ARM64" />
+    <Deploy Solution="*|Any CPU" />
+    <Deploy Solution="Release|ARM64" />
+  </Project>
+  <Project Path="EnglishLearning.BLL.Core/EnglishLearning.BLL.Core.csproj" />
+  <Project Path="EnglishLearning.BLL.MAUI/EnglishLearning.BLL.MAUI.csproj" />
+  <Project Path="EnglishLearning.Data/EnglishLearning.Data.csproj" />
+  <Project Path="EnglishLearning.DataAccess/EnglishLearning.DataAccess.csproj" />
+  <Project Path="EnglishLearning.Model/EnglishLearning.Model.csproj" />
+  <Project Path="EnglishLearning.Utility/EnglishLearning.Utility.csproj" />
+</Solution>

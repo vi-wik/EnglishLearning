@@ -72,7 +72,7 @@ public partial class WordLearnSetting : ContentPage
 
     private async Task<bool> Popup_OnPromptConfirm(List<int?> ids)
     {
-        bool confirmed = await DisplayAlert("询问?", "确定要清除背单词历史记录吗？", "是", "否");
+        bool confirmed = await DisplayAlertAsync("询问?", "确定要清除背单词历史记录吗？", "是", "否");
 
         if (confirmed)
         {
@@ -80,12 +80,12 @@ public partial class WordLearnSetting : ContentPage
 
             if (affectedRows > 0)
             {
-                await DisplayAlert("信息", $"记录已被清除。", "确定");
+                await DisplayAlertAsync("信息", $"记录已被清除。", "确定");
                 return true;
             }
             else
             {
-                await DisplayAlert("信息", $"未清除任何信息。", "确定");
+                await DisplayAlertAsync("信息", $"未清除任何信息。", "确定");
                 return false;
             }
         }
@@ -97,7 +97,7 @@ public partial class WordLearnSetting : ContentPage
 
     private async void TapGestureRecognizer_ClearPhraseLearnedHistoryTapped(object sender, TappedEventArgs e)
     {
-        bool confirmed = await DisplayAlert("询问?", "确定要清除背短语历史记录吗？", "是", "否");
+        bool confirmed = await DisplayAlertAsync("询问?", "确定要清除背短语历史记录吗？", "是", "否");
 
         if (confirmed)
         {
@@ -105,11 +105,11 @@ public partial class WordLearnSetting : ContentPage
 
             if (affectedRows > 0)
             {
-                await DisplayAlert("信息", $"记录已被清除。", "确定");               
+                await DisplayAlertAsync("信息", $"记录已被清除。", "确定");               
             }
             else
             {
-                await DisplayAlert("信息", $"未清除任何信息。", "确定");               
+                await DisplayAlertAsync("信息", $"未清除任何信息。", "确定");               
             }
         }
     }

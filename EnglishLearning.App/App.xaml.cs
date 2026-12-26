@@ -1,5 +1,4 @@
-﻿
-using EnglishLearning.BLL.MAUI.Manager;
+﻿using EnglishLearning.BLL.MAUI.Manager;
 using EnglishLearning.DataAccess;
 
 namespace EnglishLearning.App
@@ -23,7 +22,7 @@ namespace EnglishLearning.App
                     LogManager.LogException(exception);
                 }                
             };            
-        }
+        }        
 
         protected override Window CreateWindow(IActivationState? activationState)
         {

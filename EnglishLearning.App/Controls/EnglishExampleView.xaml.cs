@@ -1,7 +1,13 @@
+using EdgeTtsSharp;
+using EnglishLearning.App.Helper;
 using EnglishLearning.App.Views;
 using EnglishLearning.BLL.Core;
 using EnglishLearning.BLL.Core.Model;
+using EnglishLearning.BLL.MAUI.Helper;
+using EnglishLearning.BLL.MAUI.Manager;
+using SharpUtility.Helper;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace EnglishLearning.App.Controls;
 
@@ -86,5 +92,44 @@ public partial class EnglishExampleView : ContentView
 
             await Navigation.PushAsync(wordDetail);
         }
-    } 
+    }
+
+    private async void btnPlay_Clicked(object sender, EventArgs e)
+    {
+        string text = (sender as ImageButton).CommandParameter as string;
+        string key = StringHelper.Sha1Hex($"{text}");
+
+        string fileName = $"{key}.mp3";
+        string filePath = CacheManager.GetAudioCacheFilePath(fileName);
+        bool hasFile = false;
+
+        try
+        {
+            if (!System.IO.File.Exists(filePath))
+            {
+                if (NetworkHelper.IsConnectedToInternet())
+                {
+                    var edge_tts = new Communicate(text, "en-US-JennyNeural");
+
+                    await edge_tts.SaveAsync(filePath);
+                }
+            }
+
+            if (System.IO.File.Exists(filePath))
+            {
+                hasFile = true;
+
+                AudioPlayHelper.PlayLocalFile(filePath, false);
+            }
+        }
+        catch (Exception ex)
+        {
+            LogManager.LogException(ex);
+        }
+
+        if (!hasFile)
+        {
+            AudioPlayHelper.PlayTextUsingDefaultSpeech(text, false);
+        }
+    }
 }

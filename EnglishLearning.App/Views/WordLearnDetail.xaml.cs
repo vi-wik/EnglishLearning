@@ -171,7 +171,7 @@ public partial class WordLearnDetail : ContentPage
 
             if (statisticInfo != null && statisticInfo.Total > 0 && statisticInfo.Total == statisticInfo.LearnedCount)
             {
-                await DisplayAlert("提示", "该科目已学完。", "确定");
+                await DisplayAlertAsync("提示", "该科目已学完。", "确定");
             }
         }
     }

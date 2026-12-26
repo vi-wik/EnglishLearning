@@ -157,7 +157,7 @@ public partial class WordList : ContentPage
 
             if (fullMatch && (words == null || words.Count() == 0))
             {
-                await DisplayAlert("消息", "没找到任何记录", "确定");
+                await DisplayAlertAsync("消息", "没找到任何记录", "确定");
             }
         }
         else

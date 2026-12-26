@@ -153,7 +153,7 @@ public partial class PhraseDetail : ContentPage
             }
             else
             {
-                await DisplayAlert("错误", $"添加到生词本失败！", "确定");
+                await DisplayAlertAsync("错误", $"添加到生词本失败！", "确定");
             }
         }
         else
@@ -170,7 +170,7 @@ public partial class PhraseDetail : ContentPage
             }
             else
             {
-                await DisplayAlert("错误", "从生词本移除失败！", "确定");
+                await DisplayAlertAsync("错误", "从生词本移除失败！", "确定");
             }
         }
     }
@@ -285,7 +285,7 @@ public partial class PhraseDetail : ContentPage
             {
                 this.lastPhraseId = this.phrase.Id;
                 this.SetToolbarItemStatus(this.tbiNext, false);
-                await DisplayAlert("提示", "没有更多了。", "确定");
+                await DisplayAlertAsync("提示", "没有更多了。", "确定");
             }
         }
     }

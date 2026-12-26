@@ -1,8 +1,8 @@
-﻿using EnglishLearning.BLL.MAUI.Helper;
+﻿using EnglishLearning.BLL.Core.Model;
+using EnglishLearning.BLL.MAUI.Helper;
 using EnglishLearning.BLL.MAUI.Manager;
 using Plugin.Maui.Audio;
 using System.Net;
-using System.Text;
 
 namespace EnglishLearning.App.Helper
 {
@@ -38,52 +38,48 @@ namespace EnglishLearning.App.Helper
 
                         if (File.Exists(filePath))
                         {
-                            if (PlayLocalFile(filePath))
+                            if (PlayLocalFile(filePath, true))
                             {
                                 played = true;
                             }
                         }
                     }
-                }               
+                }
             }
 
             if (!played)
             {
-                string url = string.Format(wordAudioUrlFormat_Yd, word, isUS ? 2 : 1);
-
-                bool success = await PlayNetworkFile(url);
-
-                if (!success)
+                if (NetworkHelper.IsConnectedToInternet())
                 {
-                    url = string.Format(wordAudioUrlFormat_Bd, isUS ? "en" : "uk", word);
+                    string url = string.Format(wordAudioUrlFormat_Yd, word, isUS ? 2 : 1);
 
-                    await PlayNetworkFile(url);
+                    bool success = await PlayNetworkFile(url, true);
+
+                    if (!success)
+                    {
+                        url = string.Format(wordAudioUrlFormat_Bd, isUS ? "en" : "uk", word);
+
+                        await PlayNetworkFile(url, true);
+                    }
+                }
+                else
+                {
+                    PlayTextUsingDefaultSpeech(word, true);
                 }
             }
         }
 
-        private static bool PlayLocalFile(string filePath)
+        public static bool PlayLocalFile(string filePath, bool isWord)
         {
             try
             {
                 if (DeviceInfo.Platform == DevicePlatform.Android)
                 {
-                    var audioPlayer = AudioManager.Current.CreatePlayer(filePath);
-
-                    audioPlayer.Play();                    
+                    PlayFile(filePath, isWord);
                 }
                 else
                 {
-                    using (FileStream fs = File.OpenRead(filePath))
-                    {
-                        MemoryStream ms = new MemoryStream();
-
-                        fs.CopyTo(ms);
-
-                        var audioPlayer = AudioManager.Current.CreatePlayer(ms);
-
-                        audioPlayer.Play();                       
-                    }
+                    PlayFile(filePath, isWord, true);
                 }
 
                 return true;
@@ -96,7 +92,7 @@ namespace EnglishLearning.App.Helper
             }
         }
 
-        public static async Task<bool> PlayNetworkFile(string url)
+        public static async Task<bool> PlayNetworkFile(string url, bool isWord)
         {
             if (!NetworkHelper.IsConnectedToInternet())
             {
@@ -116,9 +112,7 @@ namespace EnglishLearning.App.Helper
                 {
                     MemoryStream ms = new MemoryStream(await webClient.DownloadDataTaskAsync(url));
 
-                    var audioPlayer = AudioManager.Current.CreatePlayer(ms);
-
-                    audioPlayer.Play();
+                    PlayMemory(ms, isWord);
 
                     return true;
                 }
@@ -128,6 +122,89 @@ namespace EnglishLearning.App.Helper
                 LogManager.LogException(ex);
 
                 return false;
+            }
+        }
+
+        public static async void PlayTextUsingDefaultSpeech(string content, bool isWord)
+        {
+            IEnumerable<Locale> locales = await TextToSpeech.Default.GetLocalesAsync();
+
+            var setting = SettingManager.GetSetting();
+
+            bool useSlowRate = (isWord && setting.WordSpeechSpeedMode == SpeechSpeedMode.Slow)
+                                || (!isWord && setting.SentenceSpeechSpeedMode == SpeechSpeedMode.Slow);
+
+            SpeechOptions options = new SpeechOptions()
+            {
+                Rate = useSlowRate ? 0.5f : 1,
+                Pitch = 1.5f,   // 0.0 - 2.0
+                Volume = 1f, // 0.0 - 1.0
+                Locale = locales.FirstOrDefault(item => item.Name == "en")
+            };
+
+            await TextToSpeech.Default.SpeakAsync(content, options);
+        }
+
+        private static void PlayFile(string filePath, bool isWord, bool useMemory = false)
+        {
+            IAudioPlayer player = null;
+
+            if (useMemory)
+            {
+                using (FileStream fs = File.OpenRead(filePath))
+                {
+                    MemoryStream ms = new MemoryStream();
+
+                    fs.CopyTo(ms);
+
+                    player = GetPlayer(ms, isWord);
+                }
+            }
+            else
+            {
+                player = GetPlayer(filePath, isWord);
+            }
+
+            player.Play();
+        }
+
+        private static void PlayMemory(MemoryStream ms, bool isWord)
+        {
+            var player = GetPlayer(ms, isWord);
+
+            player.Play();
+        }
+
+        private static IAudioPlayer GetPlayer(string filePath, bool isWord)
+        {
+            var player = AudioManager.Current.CreatePlayer(filePath);
+
+            SetPlayerOptions(player, isWord);
+
+            return player;
+        }
+
+        private static IAudioPlayer GetPlayer(MemoryStream ms, bool isWord)
+        {
+            var player = AudioManager.Current.CreatePlayer(ms);
+
+            SetPlayerOptions(player, isWord);
+
+            return player;
+        }
+
+        private static void SetPlayerOptions(IAudioPlayer player, bool isWord)
+        {
+            if (player.CanSetSpeed)
+            {
+                var setting = SettingManager.GetSetting();
+
+                if (isWord && setting.WordSpeechSpeedMode == SpeechSpeedMode.Slow
+                    || (!isWord && setting.SentenceSpeechSpeedMode == SpeechSpeedMode.Slow)
+                    )
+                {
+                    player.Speed = 0.5f;
+                }
             }
         }
     }

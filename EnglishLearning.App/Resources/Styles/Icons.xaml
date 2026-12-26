@@ -32,4 +32,7 @@
     <x:String x:Key="arrowUpWithDots">&#xe4b7;</x:String>
     <x:String x:Key="list">&#xf03a;</x:String>
     <x:String x:Key="listCheck">&#xf0ae;</x:String>
+    <x:String x:Key="microphone">&#xf130;</x:String>
+    <x:String x:Key="play">&#xf04b;</x:String>
+    <x:String x:Key="stop">&#xf04d;</x:String>
 </ResourceDictionary>

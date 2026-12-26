@@ -14,6 +14,12 @@
             { WordPronunciationBracketDisplayMode.Square, "中括号"},
             { WordPronunciationBracketDisplayMode.Slash, "斜杠"}
         };
+
+        public static Dictionary<SpeechSpeedMode, string> SpeechSpeedModeNames = new Dictionary<SpeechSpeedMode, string>()
+        {
+            { SpeechSpeedMode.Normal, "常速"},
+            { SpeechSpeedMode.Slow, "慢速"}
+        };
     }
 
     public enum ExpanderDisplayMode
@@ -25,7 +31,13 @@
 
     public enum WordPronunciationBracketDisplayMode
     {
-        Square=1,
-        Slash =2
+        Square = 1,
+        Slash = 2
+    }
+
+    public enum SpeechSpeedMode
+    {
+        Normal = 1,
+        Slow = 2
     }
 }

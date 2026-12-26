@@ -122,7 +122,7 @@ public partial class MediaPlayer : ContentPage
     {
         if (!NetworkHelper.IsConnectedToInternet())
         {
-            await DisplayAlert("提示", "未连接到网络！", "确定");
+            await DisplayAlertAsync("提示", "未连接到网络！", "确定");
             return false;
         }
 
@@ -131,7 +131,7 @@ public partial class MediaPlayer : ContentPage
 
         if (string.IsNullOrEmpty(url))
         {
-            await DisplayAlert("提示", "无法获取媒体播放地址！", "确定");
+            await DisplayAlertAsync("提示", "无法获取媒体播放地址！", "确定");
             return false;
         }
 
@@ -559,7 +559,7 @@ public partial class MediaPlayer : ContentPage
             }
             else
             {
-                await DisplayAlert("错误", "取消收藏失败！", "确定");
+                await DisplayAlertAsync("错误", "取消收藏失败！", "确定");
             }
         }
     }
@@ -588,7 +588,7 @@ public partial class MediaPlayer : ContentPage
         }
         else
         {
-            await DisplayAlert("错误", $"收藏失败！", "确定");
+            await DisplayAlertAsync("错误", $"收藏失败！", "确定");
         }
 
         return success;

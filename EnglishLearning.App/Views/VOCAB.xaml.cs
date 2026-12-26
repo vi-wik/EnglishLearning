@@ -133,7 +133,7 @@ public partial class VOCAB : ContentPage
 
         if (string.IsNullOrEmpty(keyword))
         {
-            await DisplayAlert("提示", "请输入查询内容！", "确定");
+            await DisplayAlertAsync("提示", "请输入查询内容！", "确定");
             return;
         }
 
@@ -278,7 +278,7 @@ public partial class VOCAB : ContentPage
             }
             else
             {
-                await DisplayAlert("错误", "从生词本移除失败！", "确定");
+                await DisplayAlertAsync("错误", "从生词本移除失败！", "确定");
             }
         }
     }
